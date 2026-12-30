@@ -1,0 +1,33 @@
+{
+  "scope": "Presentation-only M&A Entity Governance Console redesign for Enterprise Acquisition Onboarding; all historical docs/evidence/** artifacts remain byte-for-byte unchanged.",
+  "baseline_revision": "25cdec35a66dd634d96fece73229a2e10db22824",
+  "baseline_web_sha256": {
+    "src/onboarding/web/index.html": "248143e23a75ca0e34eaeaf28ee5dafabc19bceefa3059cf875509941d3a6df0",
+    "src/onboarding/web/login.html": "34c7befc6cece7453caafdad0380bda004886850e1a5d38327f4a092f291f5c8",
+    "src/onboarding/web/app.css": "7b145f63212017408616fb90844cd9a9499631ad44a9d22943e9ee94ae6fb6f1",
+    "src/onboarding/web/app.js": "afab9685f77946c50f0ac2258c01812dd2df1c5a0b4ff0caf29db28881aaf0ee",
+    "src/onboarding/web/login.js": "fdaaf4ec6e81f7fbddf4b34cab88477311a5d6489ff13ecc81065f16f6399ae8"
+  },
+  "current_web_sha256": {
+    "src/onboarding/web/index.html": "684a9809a19fd122c0fc7ec637cd9e50ad6794bbcb0b484d02bf98bcbb477179",
+    "src/onboarding/web/login.html": "2a4a1980bf849702ec9e8391a8f4e0acd124cc8e6354f62fb909582c7f15f118",
+    "src/onboarding/web/app.css": "e7c8b4bc730cb7cda3887c960a89c1762a7f6063160ba8652b5e3554b6c3e311",
+    "src/onboarding/web/app.js": "347054da79ab13c2641167a00a8cba97fbcfbde2f8698b9475d721640d255685",
+    "src/onboarding/web/login.js": "fdaaf4ec6e81f7fbddf4b34cab88477311a5d6489ff13ecc81065f16f6399ae8"
+  },
+  "official_browser_checks_passed": 53,
+  "official_a11y_wcag21aa_views_passed": 8,
+  "responsive_states_passed": 20,
+  "preview_sha256": {
+    "docs/evidence/console-redesign/after-company-1440.png": "a5f069297c1c1fc56ec51191b10202fa39d6d0281b3b0332017b4f81f4d70447",
+    "docs/evidence/console-redesign/after-finance-1440.png": "1b9a25bb230d79a06c11005d22d7f1bdf9a6865f78827da2de9751c2359f4910",
+    "docs/evidence/console-redesign/after-history-1440.png": "febadcaea91ea4afcafe8d07fe603f75d424644d7ae8bfdb2c81e61a77073c8d",
+    "docs/evidence/console-redesign/after-login-1440.png": "458085872e48cb5ce934ec6274947f6557c736daa4d56a3923cb8af4369ac3be",
+    "docs/evidence/console-redesign/after-mobile-portfolio-320.png": "60e5dd1f01d49014bd796c70b9dcd78f1821b833e87d81bc35ad847afa1173a8",
+    "docs/evidence/console-redesign/after-mobile-portfolio-390.png": "278a8f69d586ad12537a3fdc80a57b1b4899d5c2f02f355f8fa3f6ef67441093",
+    "docs/evidence/console-redesign/after-portfolio-1440.png": "7471f17aa1c8b831d14b04ff14087349eb2cda21582fdf3cb5e5c27e962fc5d5",
+    "docs/evidence/console-redesign/before-finance-1440.png": "4fbeb7a0cea55af5cb456c7bb9b55b97fb95105d1423c10199c81b7085555a23",
+    "docs/evidence/console-redesign/before-login-1440.png": "4565706a0b9e10f4cec31be4bb88f383dc00f035f901b4ea166bb68c27a0484b",
+    "docs/evidence/console-redesign/before-portfolio-1440.png": "dade99d7a337404a5373dbb53a9151ffd68c5df888587ab7a84c9692d4a18f73"
+  }
+}

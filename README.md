@@ -40,7 +40,9 @@ The authenticated local console lets sponsors inspect the portfolio, company lea
 
 The screenshot shows the optional annual scenario: **USD $22.42M bookings, $20.06M consolidated net invoicing and $15.61M allocated cash**, calculated from synthetic source records after reporting exclusions. The default Docker command above still opens the selected-period correctness fixture. [Annual launch and exact figures](docs/annual-scenario.md) · [Executed annual evidence](docs/evidence/annual/README.md).
 
-![Actual annual-scenario sponsor console](docs/evidence/annual/run01/annual-desktop.png)
+![Modernized Multi-Company Acquisition Onboarding Console — M&A Entity Governance](docs/evidence/console-redesign/after-portfolio-1440.png)
+
+*Fresh presentation capture of the modernized operations console on the selected-period correctness fixture ([before/after gallery & provenance](docs/evidence/console-redesign/README.md)). Historical annual-scenario acceptance capture preserved byte-for-byte: [run01 annual-scenario desktop screenshot](docs/evidence/annual/run01/annual-desktop.png).*
 
 [Run and inspect the console](docs/operations-console.md) · [Browser evidence and screenshots](docs/evidence/pass4/README.md)
 

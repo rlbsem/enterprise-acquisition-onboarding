@@ -50,10 +50,10 @@ const chip = (text, kind = "info") =>
 const panel = (title, description, body) =>
   `<section class="panel"><div class="panel-head"><div><h2>${E(title)}</h2><p>${E(description)}</p></div></div>${body}</section>`;
 const table = (label, heads, rows) =>
-  `<div class="table-wrap" role="region" aria-label="${E(label)}" tabindex="0"><table><thead><tr>${heads.map((h) => `<th scope="col">${E(h)}</th>`).join("")}</tr></thead><tbody>${rows.join("") || `<tr><td colspan="${heads.length}">No records in this publication and scope.</td></tr>`}</tbody></table></div><p class="scroll-hint">Scroll within the table to inspect all columns.</p>`;
-const json = (value) => `<pre>${E(JSON.stringify(value, null, 2))}</pre>`;
+  `<div class="table-wrap" role="region" aria-label="${E(label)}" tabindex="0"><table><thead><tr>${heads.map((h) => (typeof h === "object" ? `<th scope="col" class="${h.cls || ""}">${E(h.text)}</th>` : `<th scope="col">${E(h)}</th>`)).join("")}</tr></thead><tbody>${rows.join("") || `<tr><td colspan="${heads.length}">No records in this publication and scope.</td></tr>`}</tbody></table></div><p class="scroll-hint">Scroll within the table to inspect all columns.</p>`;
+const json = (value) => `<pre tabindex="0">${E(JSON.stringify(value, null, 2))}</pre>`;
 const sourceButtons = (ids) =>
-  `<div class="source-links">${(ids || []).map((id) => `<button class="evidence-button" data-source="${id}">${E((state.report.sources.find((s) => s.event_id === id) || {}).source_id || id)}</button>`).join("")}</div>`;
+  `<div class="source-links">${(ids || []).map((id) => `<button type="button" class="evidence-button" data-source="${id}">${E((state.report.sources.find((s) => s.event_id === id) || {}).source_id || id)}</button>`).join("")}</div>`;
 const selectedPeriod = () => $("#period-select").value;
 const selectedRows = (rows) =>
   rows.filter(
@@ -124,10 +124,17 @@ function companyTable() {
       "Source coverage",
       "Action",
     ],
-    state.overview.companies.filter(c => (state.admissionFilter === "all" || admissionLabel(c).toLowerCase() === state.admissionFilter) && `${c.name} ${c.legal_entity}`.toLowerCase().includes(state.companyQuery)).map(
-      (c) =>
-        `<tr><td><strong>${E(c.name)}</strong><small>${E(c.legal_entity)}</small></td><td>${date(c.acquired_on)}</td><td>${chip(admissionLabel(c), c.admitted ? "good" : "warn")}</td><td>v${c.active_mapping}</td><td>${c.gate.coverage.filter(s => s.complete).length} / ${c.gate.coverage.length} sources</td><td><button data-company="${E(c.id)}">Inspect <span aria-hidden="true">↗</span></button></td></tr>`,
-    ),
+    state.overview.companies
+      .filter(
+        (c) =>
+          (state.admissionFilter === "all" ||
+            admissionLabel(c).toLowerCase() === state.admissionFilter) &&
+          `${c.name} ${c.legal_entity}`.toLowerCase().includes(state.companyQuery),
+      )
+      .map(
+        (c) =>
+          `<tr><td><strong>${E(c.name)}</strong><small>${E(c.legal_entity)}</small></td><td>${date(c.acquired_on)}</td><td>${chip(admissionLabel(c), c.admitted ? "good" : "warn")}</td><td><code>v${c.active_mapping}</code></td><td>${c.gate.coverage.filter((s) => s.complete).length} / ${c.gate.coverage.length} sources</td><td><button type="button" data-company="${E(c.id)}">Inspect <span aria-hidden="true">↗</span></button></td></tr>`,
+      ),
   );
 }
 function admissionLabel(c) {
@@ -149,14 +156,16 @@ function scenarioContext() {
       ? "Twelve source months, not twelve months of portfolio ownership. Totals include admitted companies only, from each acquisition date."
       : "January, February and October 2026 are a bounded correctness fixture. These bookings are not annual portfolio revenue.",
     `<p>Three representative operating companies illustrate integration into a larger platform. A 50+ brand platform with $5M–$20M annual operating profiles is business context, not a claim about this dataset or customer deployments.</p>` +
-    (annual ? `<div class="scenario-profiles">${profiles.map(([id, amount]) => `<div><strong>${E(state.overview.companies.find(c => c.id === id)?.name || id)}</strong><span>${money(amount)} / year</span><small>Assumed gross billing profile · ${state.report.control[id].admitted ? "admitted, acquisition dates apply" : "held; excluded from published totals"}</small></div>`).join("")}</div><p class="fine">One compressed monthly anchor-contract bundle per company, not a customer census. Profiles are assumptions; bookings, invoicing, postings and cash below are separately calculated source facts. No recognized revenue is modeled.</p>` : `<p class="fine">Use the optional annual demo to inspect twelve-month source economics without changing this verified fixture.</p>`),
+      (annual
+        ? `<div class="scenario-profiles">${profiles.map(([id, amount]) => `<div><strong>${E(state.overview.companies.find((c) => c.id === id)?.name || id)}</strong><span>${money(amount)} / year</span><small>Assumed gross billing profile · ${state.report.control[id].admitted ? "admitted, acquisition dates apply" : "held; excluded from published totals"}</small></div>`).join("")}</div><p class="fine">One compressed monthly anchor-contract bundle per company, not a customer census. Profiles are assumptions; bookings, invoicing, postings and cash below are separately calculated source facts. No recognized revenue is modeled.</p>`
+        : `<p class="fine">Use the optional annual demo to inspect twelve-month source economics without changing this verified fixture.</p>`),
   );
 }
 function portfolio() {
   const companies = state.overview.companies;
   return (
     heading(
-      "INVESTMENT / INTEGRATION / REPORTING",
+      "Investment / Integration / Reporting",
       state.user.role === "sponsor"
         ? "Which acquisitions are ready to report?"
         : "Your operating company, in context.",
@@ -167,18 +176,18 @@ function portfolio() {
     panel(
       "Acquisition readiness",
       "Live control state · source identity, legal entity and mapping coverage",
-      `<div class="portfolio-filters"><div><label for="admission-filter">Admission state</label><select id="admission-filter">${["all", "admitted", "held", "pending"].map(s => `<option value="${s}" ${state.admissionFilter === s ? "selected" : ""}>${s[0].toUpperCase() + s.slice(1)}</option>`).join("")}</select></div><div><label for="company-query">Find company or legal entity</label><input id="company-query" type="search" value="${E(state.companyQuery)}" /></div></div><div id="company-table">${companyTable()}</div>`,
+      `<div class="portfolio-filters"><div><label for="admission-filter">Admission state</label><select id="admission-filter">${["all", "admitted", "held", "pending"].map((s) => `<option value="${s}" ${state.admissionFilter === s ? "selected" : ""}>${s[0].toUpperCase() + s.slice(1)}</option>`).join("")}</select></div><div><label for="company-query">Find company or legal entity</label><input id="company-query" type="search" value="${E(state.companyQuery)}" /></div></div><div id="company-table">${companyTable()}</div>`,
     ) +
-    `<div class="grid2">${panel("Exceptions that need a decision", "Distinct exception categories; not a combined accounting loss", exceptions())}${panel("A defensible reporting perimeter", "Source evidence remains visible when a company or transaction is excluded.", `<div class="stat-strip"><div><strong>${companies.filter((c) => c.admitted).length}<span> / ${companies.length}</span></strong><span>currently admitted companies</span></div><div><strong>${state.overview.reports.length}</strong><span>validated reporting versions</span></div></div><div class="callout"><strong>What was known at ${date(state.report.cutoff)}</strong><br>Current controls may change. Published source inputs and exclusions do not.</div><button data-nav="history">Inspect reporting history →</button>`)}</div>`
+    `<div class="grid2">${panel("Exceptions that need a decision", "Distinct exception categories; not a combined accounting loss", exceptions())}${panel("A defensible reporting perimeter", "Source evidence remains visible when a company or transaction is excluded.", `<div class="stat-strip"><div><strong>${companies.filter((c) => c.admitted).length} / ${companies.length}</strong><span>currently admitted companies</span></div><div><strong>${state.overview.reports.length}</strong><span>validated reporting versions</span></div></div><div class="callout"><strong>What was known at ${date(state.report.cutoff)}</strong><br>Current controls may change. Published source inputs and exclusions do not.</div><button type="button" data-nav="history">Inspect reporting history →</button>`)}</div>`
   );
 }
 function sourceTable(c) {
   return table(
     "Source coverage",
-    ["Source", "Owned domain", "Projected records", "Current mapping"],
+    ["Source", "Owned domain", { text: "Projected records", cls: "num" }, "Current mapping"],
     c.systems.map(
       (s) =>
-        `<tr><td>${E(s.source)}</td><td>${E(s.domain)}</td><td>${c.source_records.filter((r) => r.source === s.source).length}</td><td>v${c.company.active_mapping}</td></tr>`,
+        `<tr><td>${E(s.source)}</td><td>${E(s.domain)}</td><td class="num">${c.source_records.filter((r) => r.source === s.source).length}</td><td><code>v${c.company.active_mapping}</code></td></tr>`,
     ),
   );
 }
@@ -189,7 +198,7 @@ function companyPage(c) {
   );
   return (
     heading(
-      "OPERATING COMPANY",
+      "Operating Company",
       c.company.name,
       `${c.company.legal_entity} · Acquired ${date(c.company.acquired_on)} · Mapping v${c.company.active_mapping}`,
     ) +
@@ -199,7 +208,7 @@ function companyPage(c) {
       "The registered source owner retains each field and original local ID.",
       sourceTable(c),
     ) +
-    `<div class="grid2">${panel("Admission decision", c.company.gate.passed ? "Fresh reconciliation passed; the recorded admission flag is still required." : "Unresolved controls prevent admission.", `<p>${chip(admissionLabel(c.company), c.company.admitted ? "good" : "warn")}</p>${json(c.company.gate.issues || [])}<button data-nav="governance">Inspect exceptions →</button>`)}${panel("Recorded handoff & recovery", "Read-only persisted execution evidence. Opening this view sends no receiver request.", c.outbound.map((r) => `<p>${chip(r.state, r.state === "confirmed" ? "good" : "warn")} <code>${E(r.effect_id)}</code></p><p class="fine">${r.attempts} persisted dispatch attempt(s) · ${E(r.detail.replaceAll("_", " "))}</p><details><summary>Independent receipt and exact-content proof</summary>${json(r.proof)}</details>`).join("") || `<p class="empty">No handoff intent exists for this company.</p>`)}</div>` +
+    `<div class="grid2">${panel("Admission decision", c.company.gate.passed ? "Fresh reconciliation passed; the recorded admission flag is still required." : "Unresolved controls prevent admission.", `<p>${chip(admissionLabel(c.company), c.company.admitted ? "good" : "warn")}</p>${json(c.company.gate.issues || [])}<p class="action-row"><button type="button" data-nav="governance">Inspect exceptions →</button></p>`)}${panel("Recorded handoff & recovery", "Read-only persisted execution evidence. Opening this view sends no receiver request.", c.outbound.map((r) => `<p>${chip(r.state, r.state === "confirmed" ? "good" : "warn")} <code>${E(r.effect_id)}</code></p><p class="fine">${r.attempts} persisted dispatch attempt(s) · ${E(r.detail.replaceAll("_", " "))}</p><details><summary>Independent receipt and exact-content proof</summary>${json(r.proof)}</details>`).join("") || `<p class="empty">No handoff intent exists for this company.</p>`)}</div>` +
     panel(
       "Company financial results",
       "Only this scope's approved legal-entity rows; excluded periods are not evidence of zero underlying activity.",
@@ -207,14 +216,14 @@ function companyPage(c) {
         "Company financial measures",
         [
           "Period",
-          "Net invoicing",
-          "ERP postings",
-          "Allocated cash",
-          "Elimination",
+          { text: "Net invoicing", cls: "num" },
+          { text: "ERP postings", cls: "num" },
+          { text: "Allocated cash", cls: "num" },
+          { text: "Elimination", cls: "num" },
         ],
         local.map(
           (r) =>
-            `<tr><td>${month(r.period)}</td><td>${money(r.net_invoice_minor)}</td><td>${money(r.erp_posted_minor)}</td><td>${money(r.allocated_cash_minor)}</td><td>${money(r.elimination_minor)}</td></tr>`,
+            `<tr><td>${month(r.period)}</td><td class="num">${money(r.net_invoice_minor)}</td><td class="num">${money(r.erp_posted_minor)}</td><td class="num">${money(r.allocated_cash_minor)}</td><td class="num">${money(r.elimination_minor)}</td></tr>`,
         ),
       ),
     ) +
@@ -225,7 +234,7 @@ function financial() {
   const d = state.report.datasets;
   return (
     heading(
-      "SOURCE / POSTING / COLLECTION",
+      "Source / Posting / Collection",
       "Financial reconciliation",
       "Invoice grain, ERP postings and payment allocations remain separate. Open differences remain open; a valid calculation does not manufacture missing source evidence.",
     ) +
@@ -235,7 +244,7 @@ function financial() {
       "Approved scope, before and after the explicit elimination adjustment.",
       table(
         "Financial bridge",
-        ["Measure", "Published USD"],
+        ["Measure", { text: "Published USD", cls: "num" }],
         [
           ["Net invoice sources", "net_invoice_minor"],
           ["ERP posting sources", "erp_posted_minor"],
@@ -254,15 +263,15 @@ function financial() {
         "Invoice reconciliation",
         [
           "Company / invoice",
-          "Net invoice",
-          "ERP postings",
-          "Difference",
+          { text: "Net invoice", cls: "num" },
+          { text: "ERP postings", cls: "num" },
+          { text: "Difference", cls: "num" },
           "Source evidence",
         ],
-        selectedRows(d.fct_invoices).map(
-          (r) =>
-            `<tr><td><strong>${E(r.company)} / ${E(r.invoice_id)}</strong><small>${month(r.period)} · ${E(r.legal_entity)}</small></td><td class="num">${money(r.net_minor)}</td><td class="num">${money(r.erp_minor)}</td><td class="num">${money(r.net_minor - r.erp_minor)}</td><td>${sourceButtons(r.source_event_ids)}</td></tr>`,
-        ),
+        selectedRows(d.fct_invoices).map((r) => {
+          const diff = r.net_minor - r.erp_minor;
+          return `<tr class="${diff !== 0 ? "row-diff" : ""}"><td><strong>${E(r.company)} / ${E(r.invoice_id)}</strong><small>${month(r.period)} · ${E(r.legal_entity)}</small></td><td class="num">${money(r.net_minor)}</td><td class="num">${money(r.erp_minor)}</td><td class="num">${money(diff)}</td><td>${sourceButtons(r.source_event_ids)}</td></tr>`;
+        }),
       ),
     ) +
     panel(
@@ -274,12 +283,12 @@ function financial() {
           "Seller / invoice",
           "Charge / acceptance",
           "Decision",
-          "Adjustment",
+          { text: "Adjustment", cls: "num" },
           "Owned sources",
         ],
         selectedRows(d.intercompany_eliminations).map(
           (r) =>
-            `<tr><td>${E(r.company)} / ${E(r.invoice_id)}</td><td>${r.charge_count} / ${r.acceptance_count}</td><td>${chip(r.elimination_minor ? "Supported" : "Unresolved", r.elimination_minor ? "good" : "warn")}</td><td>${money(r.elimination_minor)}</td><td>${sourceButtons([...(r.charge_event_ids || []), ...(r.acceptance_event_ids || [])])}</td></tr>`,
+            `<tr><td>${E(r.company)} / ${E(r.invoice_id)}</td><td>${r.charge_count} / ${r.acceptance_count}</td><td>${chip(r.elimination_minor ? "Supported" : "Unresolved", r.elimination_minor ? "good" : "warn")}</td><td class="num">${money(r.elimination_minor)}</td><td>${sourceButtons([...(r.charge_event_ids || []), ...(r.acceptance_event_ids || [])])}</td></tr>`,
         ),
       ),
     ) +
@@ -291,12 +300,12 @@ function financial() {
         [
           "Company / allocation",
           "Payment → invoice",
-          "Allocated USD",
+          { text: "Allocated USD", cls: "num" },
           "Evidence",
         ],
         selectedRows(d.fct_allocations).map(
           (r) =>
-            `<tr><td>${E(r.company)} / ${E(r.allocation_id)}</td><td>${E(r.payment_id)} → ${E(r.invoice_id)}</td><td>${money(r.amount_minor)}</td><td>${sourceButtons(r.source_event_ids)}</td></tr>`,
+            `<tr><td>${E(r.company)} / ${E(r.allocation_id)}</td><td><code>${E(r.payment_id)} → ${E(r.invoice_id)}</code></td><td class="num">${money(r.amount_minor)}</td><td>${sourceButtons(r.source_event_ids)}</td></tr>`,
         ),
       ),
     )
@@ -305,7 +314,7 @@ function financial() {
 function reportingHistory() {
   return (
     heading(
-      "PRESERVED / VERSIONED / TRACEABLE",
+      "Preserved / Versioned / Traceable",
       "What changed, and what did not.",
       "A reporting version freezes source-observation knowledge and captured admission state. A later source correction creates a new publication; it does not create a business-system write.",
     ) +
@@ -323,7 +332,7 @@ function reportingHistory() {
         ],
         state.overview.reports.map(
           (r) =>
-            `<tr><td><strong>${E(r.report_id)}</strong></td><td>${date(r.cutoff)}</td><td>${E(new Date(r.published_at).toISOString().slice(0, 19).replace("T", " "))}</td><td>${E(r.previous_id || "First publication")}</td></tr>`,
+            `<tr><td><strong>${E(r.report_id)}</strong></td><td>${date(r.cutoff)}</td><td><code>${E(new Date(r.published_at).toISOString().slice(0, 19).replace("T", " "))}</code></td><td>${E(r.previous_id || "First publication")}</td></tr>`,
         ),
       ),
     ) +
@@ -332,12 +341,18 @@ function reportingHistory() {
       "Changes calculated from the selected scope's validated publication rows. Unchanged measures are retained in the source record.",
       table(
         "Restatement changes",
-        ["Period", "Measure", "Before", "After", "Change"],
+        [
+          "Period",
+          "Measure",
+          { text: "Before", cls: "num" },
+          { text: "After", cls: "num" },
+          { text: "Change", cls: "num" },
+        ],
         selectedRows(state.report.bridge)
           .filter((r) => r.delta_minor !== 0)
           .map(
             (r) =>
-              `<tr><td>${month(r.period)}</td><td>${E(r.metric.replaceAll("_minor", "").replaceAll("_", " "))}</td><td>${money(r.before_minor)}</td><td>${money(r.after_minor)}</td><td>${money(r.delta_minor)}</td></tr>`,
+              `<tr><td>${month(r.period)}</td><td>${E(r.metric.replaceAll("_minor", "").replaceAll("_", " "))}</td><td class="num">${money(r.before_minor)}</td><td class="num">${money(r.after_minor)}</td><td class="num">${money(r.delta_minor)}</td></tr>`,
           ),
       ),
     ) +
@@ -348,13 +363,13 @@ function reportingHistory() {
         "Reporting exclusions",
         [
           "Company / source invoice",
-          "Original source amount",
+          { text: "Original source amount", cls: "num" },
           "Reason",
           "Evidence",
         ],
         state.report.exclusions.map(
           (r) =>
-            `<tr><td>${E(r.company)} / ${E(r.source_id)}</td><td>${money(r.amount_minor)}</td><td>${chip(r.reason.replaceAll("_", " "), "warn")}</td><td>${sourceButtons([r.event_id])}</td></tr>`,
+            `<tr><td>${E(r.company)} / ${E(r.source_id)}</td><td class="num">${money(r.amount_minor)}</td><td>${chip(r.reason.replaceAll("_", " "), "warn")}</td><td>${sourceButtons([r.event_id])}</td></tr>`,
         ),
       ),
     ) +
@@ -368,7 +383,7 @@ function governancePage(c) {
   const ambiguous = held.find((q) => q.reason === "ambiguous_identity");
   let content =
     heading(
-      "EXPLICIT AUTHORITY / PRESERVED EVIDENCE",
+      "Explicit Authority / Preserved Evidence",
       "Admission & exceptions",
       `${c.company.name} · ${c.company.legal_entity}. Decisions append history; they cannot rewrite original source facts or bypass failed controls.`,
     ) +
