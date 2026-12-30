@@ -3,78 +3,88 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Harbor · Portfolio Operations</title>
+    <title>Harbor &middot; M&amp;A Entity Governance Console</title>
     <link rel="stylesheet" href="/console/assets/app.css" />
     <script src="/console/assets/app.js" defer></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <aside class="rail">
-      <a href="#portfolio" class="brand"
-        ><span class="brand-mark" aria-hidden="true">H</span
-        ><span>HARBOR<small>PORTFOLIO OPERATIONS</small></span></a
-      >
-      <p class="rail-label">WORKSPACE</p>
-      <nav aria-label="Main navigation">
-        <a href="#portfolio" data-route="portfolio">Portfolio overview</a
-        ><a href="#company" data-route="company">Operating company</a
-        ><a href="#governance" data-route="governance"
-          >Admission &amp; exceptions</a
-        ><a href="#finance" data-route="finance">Financial reconciliation</a
-        ><a href="#history" data-route="history">Reporting history</a>
-      </nav>
-      <div class="rail-foot">
-        <span class="live-dot" aria-hidden="true"></span>Local synthetic
-        workspace
-        <p>Evidence before assertion.<br />No native vendor execution.</p>
-      </div>
-    </aside>
-    <div class="workspace">
-      <header class="topbar">
-        <div>
-          <span class="crumb">Harbor Platform</span
-          ><span class="divider">/</span
-          ><span id="route-label">Portfolio overview</span>
+
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="masthead-left">
+          <a href="#portfolio" class="brand">
+            <span class="brand-mark" aria-hidden="true">H</span>
+            <span class="brand-copy">
+              <strong>Harbor</strong>
+              <small>Portfolio Operations</small>
+            </span>
+          </a>
+          <nav class="primary-nav" aria-label="Main navigation">
+            <a href="#portfolio" data-route="portfolio">Portfolio overview</a>
+            <a href="#company" data-route="company">Operating company</a>
+            <a href="#governance" data-route="governance">Admission &amp; exceptions</a>
+            <a href="#finance" data-route="finance">Financial reconciliation</a>
+            <a href="#history" data-route="history">Reporting history</a>
+          </nav>
         </div>
         <div class="user-area">
-          <span id="role-label" class="role-chip"></span
-          ><button id="logout" class="quiet">Sign out</button>
+          <span id="role-label" class="role-chip"></span>
+          <button type="button" id="logout" class="quiet">Sign out</button>
         </div>
-      </header>
+      </div>
+    </header>
+
+    <div class="context-bar">
+      <div class="context-inner">
+        <div class="crumb-block">
+          <span class="crumb">Harbor Platform</span>
+          <span class="divider" aria-hidden="true">/</span>
+          <span id="route-label" class="crumb-current">Portfolio overview</span>
+        </div>
+        <div class="env-indicator">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Local synthetic PostgreSQL + dbt &middot; No native vendor execution</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar-band">
       <div class="toolbar">
         <div>
-          <label for="report-select">Reporting publication</label
-          ><select id="report-select"></select>
+          <label for="report-select">Reporting publication</label>
+          <select id="report-select"></select>
         </div>
         <div>
-          <label for="period-select">Reporting period</label
-          ><select id="period-select"></select>
+          <label for="period-select">Reporting period</label>
+          <select id="period-select"></select>
         </div>
         <div>
-          <label for="company-select">Company scope</label
-          ><select id="company-select"></select>
+          <label for="company-select">Company scope</label>
+          <select id="company-select"></select>
         </div>
         <p id="publication-note"></p>
       </div>
-      <p
-        id="status"
-        class="status-message"
-        role="status"
-        aria-live="polite"
-      ></p>
-      <main id="main" tabindex="-1" aria-busy="true"></main>
-      <footer>
-        All companies and financial amounts are synthetic. Invoicing ≠ ERP
-        postings ≠ allocated cash. No recognized revenue or commercial result is
-        claimed.
-      </footer>
     </div>
+
+    <div class="workspace-shell">
+      <p id="status" class="status-message" role="status" aria-live="polite"></p>
+      <main id="main" tabindex="-1" aria-busy="true"></main>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>All companies and financial amounts are synthetic. Invoicing &ne; ERP postings &ne; allocated cash. No recognized revenue or commercial result is claimed.</span>
+        <span>Harbor M&amp;A Entity Governance</span>
+      </div>
+    </footer>
+
     <dialog id="evidence-dialog" aria-labelledby="dialog-title">
       <div class="dialog-head">
         <h2 id="dialog-title">Source evidence</h2>
-        <button id="dialog-close" class="quiet">Close</button>
+        <button type="button" id="dialog-close" class="quiet-light">Close</button>
       </div>
-      <pre id="dialog-content"></pre>
+      <pre id="dialog-content" tabindex="0"></pre>
     </dialog>
   </body>
 </html>

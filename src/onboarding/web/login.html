@@ -3,74 +3,80 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Sign in · Harbor Portfolio</title>
+    <title>Sign in &middot; Harbor Portfolio</title>
     <link rel="stylesheet" href="/console/assets/app.css" />
     <script src="/console/assets/login.js" defer></script>
   </head>
   <body class="login-page">
-    <main class="login-panel">
-      <div class="brand-mark" aria-hidden="true">H</div>
-      <p class="eyebrow">HARBOR / PORTFOLIO OPERATIONS</p>
-      <h1>One platform.<br />Defensible numbers.</h1>
-      <p class="intro">
-        A governed view of acquired businesses, financial evidence and the
-        decisions that connect them.
-      </p>
-      <form id="login-form">
-        <h2>Sign in to your workspace</h2>
-        <label for="username">Username</label
-        ><input
-          id="username"
-          name="username"
-          autocomplete="username"
-          required
-          maxlength="80"
-        /><label for="password">Password</label
-        ><input
-          id="password"
-          name="password"
-          type="password"
-          autocomplete="current-password"
-          required
-          maxlength="200"
-        /><button type="submit" class="primary">
-          Open workspace <span aria-hidden="true">→</span>
-        </button>
-      </form>
-      <p id="login-status" role="alert"></p>
-      <p class="fine">
-        Local synthetic environment · Session expires after 30 minutes.<br />Use
-        the generated private credentials supplied by the local operator.
-      </p>
-    </main>
-    <aside class="login-note" aria-label="Platform controls">
-      <p class="eyebrow">CONTROL BEFORE CONSOLIDATION</p>
-      <h2>Know what is included.<br />Keep what was reported.</h2>
-      <div>
-        <span>01</span>
-        <p>
-          <strong>Admit deliberately</strong>Source coverage, legal entities and
-          identity links govern inclusion.
+    <div class="login-shell">
+      <main class="login-panel">
+        <div class="login-brand">
+          <span class="brand-mark" aria-hidden="true">H</span>
+          <div class="login-brand-copy">
+            <strong>Harbor Portfolio Operations</strong>
+            <span>M&amp;A Entity Governance Console</span>
+          </div>
+        </div>
+        <p class="eyebrow">Governed Acquisition Integration</p>
+        <h1>Sign in to portfolio governance</h1>
+        <p class="intro">
+          Inspect acquired operating companies, admission gates, financial reconciliation, and immutable reporting publications.
         </p>
-      </div>
-      <div>
-        <span>02</span>
-        <p>
-          <strong>Reconcile independently</strong>Invoices, postings and
-          allocated cash retain their own meaning.
+        <form id="login-form">
+          <h2>Local operator authentication</h2>
+          <label for="username">Username</label>
+          <input
+            id="username"
+            name="username"
+            autocomplete="username"
+            required
+            maxlength="80"
+          />
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+            maxlength="200"
+          />
+          <button type="submit" class="primary">Open workspace</button>
+        </form>
+        <p id="login-status" role="alert"></p>
+        <p class="fine">
+          Local synthetic environment &middot; Session expires after 30 minutes. Use the generated private credentials supplied by the local operator.
         </p>
-      </div>
-      <div>
-        <span>03</span>
-        <p>
-          <strong>Preserve the history</strong>Late corrections create a new
-          publication, not a rewritten past.
+      </main>
+
+      <aside class="login-note" aria-label="Platform controls">
+        <p class="eyebrow">Control Before Consolidation</p>
+        <h2>Governance boundaries enforced in PostgreSQL</h2>
+        <div class="control-item">
+          <span class="control-num">01</span>
+          <div>
+            <strong>Admit deliberately</strong>
+            <p>Source coverage, legal entities, and reviewed identity links govern inclusion before consolidation.</p>
+          </div>
+        </div>
+        <div class="control-item">
+          <span class="control-num">02</span>
+          <div>
+            <strong>Reconcile independently</strong>
+            <p>Bookings, net invoicing, ERP postings, and allocated cash retain separate source-backed grain.</p>
+          </div>
+        </div>
+        <div class="control-item">
+          <span class="control-num">03</span>
+          <div>
+            <strong>Preserve the history</strong>
+            <p>Late source corrections generate a new validated publication without rewriting prior reported versions.</p>
+          </div>
+        </div>
+        <p class="fine">
+          Executable local PostgreSQL / HTTP / dbt demonstration. No production deployment or recognized revenue is claimed.
         </p>
-      </div>
-      <p class="fine">
-        Executable local PostgreSQL / HTTP / dbt demonstration.<br />No
-        production deployment or recognized revenue is claimed.
-      </p>
-    </aside>
+      </aside>
+    </div>
   </body>
 </html>
