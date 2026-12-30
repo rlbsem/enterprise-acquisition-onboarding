@@ -35,13 +35,23 @@ The restated selected-period financial results are **USD $17,281,590 bookings, $
 
 Original consolidated invoicing was $5,925,832.89. The $122,066.80 restatement comprises $120,696.80 from the recovered company's newly admitted reporting perimeter and $1,370 from an independent source correction. It is not an operational revenue uplift.
 
+## Current console presentation
+
+![Modernized Acquisition Governance Console — Portfolio Perimeter](../console-redesign/after-portfolio-1440.png)
+
+![Modernized Company Admission & Source Mapping Detail](../console-redesign/after-company-1440.png)
+
+![Modernized Financial Reconciliation & Publication Ledger](../console-redesign/after-finance-1440.png)
+
+*Current presentation captures of the modernized read-only governance console against verified synthetic fixture state ([full before/after gallery & provenance](../console-redesign/README.md)): [Publication History](../console-redesign/after-history-1440.png) · [Mobile 390px](../console-redesign/after-mobile-portfolio-390.png) · [Mobile 320px](../console-redesign/after-mobile-portfolio-320.png).*
+
 ## Browser and regression evidence
 
-The 50-company run recorded **18 browser checks, six accessibility views with no violations or unresolved checks, zero script errors and six genuine viewport screenshots**. These are actual current application pages, with no image editing:
+The historical 50-company acceptance run recorded **18 browser checks, six accessibility views with no violations or unresolved checks, zero script errors and six genuine viewport screenshots** (preserved byte-for-byte below):
 
-- [Desktop portfolio with held-company filter](windows-run01/browser/desktop-portfolio.png) · [mobile portfolio](windows-run01/browser/mobile-portfolio.png).
-- [Current admission versus original reporting inclusion](windows-run01/browser/desktop-company.png) · [mobile company](windows-run01/browser/mobile-company.png).
-- [Financial reconciliation](windows-run01/browser/desktop-finance.png) · [mobile reconciliation](windows-run01/browser/mobile-finance.png).
+- [Historical desktop portfolio with held-company filter](windows-run01/browser/desktop-portfolio.png) · [mobile portfolio](windows-run01/browser/mobile-portfolio.png).
+- [Historical current admission versus original reporting inclusion](windows-run01/browser/desktop-company.png) · [mobile company](windows-run01/browser/mobile-company.png).
+- [Historical financial reconciliation](windows-run01/browser/desktop-finance.png) · [mobile reconciliation](windows-run01/browser/mobile-finance.png).
 - [Capture times, viewports, selected publications, interaction results and screenshot hashes](windows-run01/browser/browser.json).
 
 The [complete Windows regression](regression-run01/verification.json) passed **97 tests**, followed by the original four standalone demos. Its existing browser lane passed **53 checks and seven accessibility views**. That record pins `fc2704b9aa371ad9106cf506a9f337cb7cac3d01`; the corrected measured workload and six new screenshots pin `f401e62c4eff249e99bacfd4d05fd830b48482a8`. Source financial rules and dbt models did not change between them. A final disposable-fixture reset correction and its real PostgreSQL regression follow those checkpoints; the exact PR head is rerun in GitHub, including the capped 50-company container lane. Inspect final-head CI before release.
