@@ -38,7 +38,7 @@ Startup runs real PostgreSQL, independent HTTP contracts and validated original/
 
 The authenticated local console lets sponsors inspect the portfolio, company leaders see only their company, and a scoped reviewer make actual identity/mapping decisions. Financial drilldowns read validated publications, never working dbt tables. Current admission and historical financial inclusion remain visibly separate.
 
-The screenshot shows the optional annual scenario: **USD $22.42M bookings, $20.06M consolidated net invoicing and $15.61M allocated cash**, calculated from synthetic source records after reporting exclusions. The default Docker command above still opens the selected-period correctness fixture. [Annual launch and exact figures](docs/annual-scenario.md) · [Executed annual evidence](docs/evidence/annual/README.md).
+The screenshot below shows the modernized operations console; the optional annual scenario calculates **USD $22.42M bookings, $20.06M consolidated net invoicing and $15.61M allocated cash** from synthetic source records after reporting exclusions. The default Docker command above opens the selected-period correctness fixture. [Annual console presentation & preserved evidence](docs/evidence/annual-presentation.md) · [Annual launch and exact figures](docs/annual-scenario.md) · [Preserved historical annual evidence](docs/evidence/annual/README.md).
 
 ![Modernized Multi-Company Acquisition Onboarding Console — M&A Entity Governance](docs/evidence/console-redesign/after-portfolio-1440.png)
 
@@ -64,7 +64,7 @@ A separate deterministic workload exercises **3, 10, 25 and 50 synthetic compani
 
 The 50-company workload includes **149 scoped customer accounts**. Healthy companies continue onboarding while another company's source is down or company lock is held. A missing reviewed financial fact still blocks consolidated publication; held and pending businesses do not become unsupported zeroes or contaminate parent totals. These finite observations do not establish production capacity, physical company isolation or native vendor integration.
 
-[Executed measurements, financial witnesses and screenshots](docs/evidence/multi-company/README.md) · [Reproduction and architectural limits](docs/multi-company-acceptance.md).
+[Multi-company console presentation & preserved evidence](docs/evidence/multi-company-presentation.md) · [Preserved 50-company acceptance record](docs/evidence/multi-company/README.md) · [Reproduction and architectural limits](docs/multi-company-acceptance.md).
 
 ## Architecture
 
